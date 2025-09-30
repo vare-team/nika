@@ -9,7 +9,7 @@ const client = new Client({
 	intents: [
 		GatewayIntentBits.Guilds,
 		GatewayIntentBits.GuildMembers,
-		GatewayIntentBits.GuildBans,
+		GatewayIntentBits.GuildModeration,
 		GatewayIntentBits.GuildInvites,
 		GatewayIntentBits.GuildMessages,
 		GatewayIntentBits.MessageContent,
@@ -28,6 +28,6 @@ parentPort.on('message', m => {
 	}
 });
 
-client.once('ready', readyEvent);
+client.once('clientReady', readyEvent);
 
 client.login().then(() => log('Bot Authorized'));

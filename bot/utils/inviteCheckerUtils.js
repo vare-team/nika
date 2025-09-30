@@ -26,10 +26,11 @@ const permissionsWhiteList = [
 ];
 
 export async function isWhitelistedOrNoInvite(message, guildSettings) {
+	let messageSnapshot = message.messageSnapshots.first();
 	return (
 		message.channel.id === guildSettings?.channel ||
 		message.member?.permissions.any(permissionsWhiteList) ||
-		!(await hasInvite(getInvite(message.content), message.guild.id))
+		!(await hasInvite(getInvite(message.content || messageSnapshot.content), message.guild.id))
 	);
 }
 
@@ -47,11 +48,12 @@ export async function tryPunish(warns, guildSettings, member) {
 }
 
 export async function sendWebhook(message) {
+	let messageSnapshot = message.messageSnapshots.first();
 	if (process.env.WEBHOOK_URL) {
 		const embed = new EmbedBuilder()
 			.setAuthor({ name: 'Обнаружена попытка спама!' })
 			.setTitle('Сообщение:')
-			.setDescription(message.content)
+			.setDescription(message.content || messageSnapshot.content)
 			.setColor(colors.red)
 			.addFields([
 				{ name: 'Нарушитель:', value: `${message.author.tag} (${message.author.id})` },
