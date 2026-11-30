@@ -1,4 +1,3 @@
-import { request } from 'undici';
 import Guilds from '../models/Guilds.js';
 
 /**
@@ -8,6 +7,6 @@ import Guilds from '../models/Guilds.js';
  * @return {Promise<Guilds>}
  */
 export default async function (guildId, language) {
-	const { body } = await request(`${process.env.API_URL}/guilds/${guildId}?language=${language}`);
-	return new Guilds(await body.json());
+	const resp = await fetch(`${process.env.API_URL}/guilds/${guildId}?language=${language}`);
+	return new Guilds(await resp.json());
 }

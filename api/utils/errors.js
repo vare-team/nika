@@ -117,88 +117,6 @@ class AppErrorInvalid extends AppError {
 	}
 }
 
-class AppErrorInvalidReplaceMessage extends AppError {
-	constructor(message = errorCodes.Invalid.message, status, key) {
-		super(
-			{
-				...errorCodes.Invalid,
-				message,
-
-				key: key ?? toSnakeCase(message).toUpperCase(),
-			},
-			status
-		);
-	}
-}
-
-class AppErrorAlreadyExists extends AppError {
-	constructor(parameter = 'Some', status, key) {
-		super(
-			{
-				...errorCodes.AlreadyExists,
-				message: `${parameter} entity already exists`,
-
-				key: key ?? `EXISTS_${toSnakeCase(parameter).toUpperCase()}`,
-			},
-			status
-		);
-	}
-}
-
-class AppErrorNotExist extends AppError {
-	constructor(parameter = 'Some', status, key) {
-		super(
-			{
-				...errorCodes.NotExist,
-				message: `${parameter} entity not exist`,
-
-				key: key ?? `DOES_NOT_EXIST_${toSnakeCase(parameter).toUpperCase()}`,
-			},
-			status
-		);
-	}
-}
-
-class AppErrorDuplicate extends AppError {
-	constructor(field = null, status, key) {
-		super(
-			{
-				...errorCodes.Duplicate,
-				field,
-
-				key: key ?? `DUPLICATE_${toSnakeCase(field ?? 'some').toUpperCase()}`,
-			},
-			status
-		);
-	}
-}
-
-class AppErrorForbiddenAction extends AppError {
-	constructor(status, key) {
-		super(
-			{
-				errCode: 'Forbidden',
-				message: 'You do not have access to this action',
-				key: key ?? 'FORBIDDEN_ACTION',
-			},
-			status ?? 403
-		);
-	}
-}
-
-class AppErrorRateLimitExceeded extends AppError {
-	constructor() {
-		super(
-			{
-				...errorCodes.RateLimitExceeded,
-
-				key: 'RATE_LIMIT_EXCEEDED',
-			},
-			429
-		);
-	}
-}
-
 // error for developer
 class SystemError extends Error {
 	constructor(status, err) {
@@ -217,23 +135,9 @@ class SystemError extends Error {
 }
 
 function asyncRoute(route) {
-	// eslint-disable-next-line no-console
 	return (req, res, next = console.error) => {
 		return Promise.resolve(route(req, res, next)).catch(e => next(e));
 	};
 }
 
-export {
-	asyncRoute,
-	errorCodes,
-	AppError,
-	SystemError,
-	AppErrorMissing,
-	AppErrorInvalid,
-	AppErrorInvalidReplaceMessage,
-	AppErrorAlreadyExists,
-	AppErrorNotExist,
-	AppErrorDuplicate,
-	AppErrorForbiddenAction,
-	AppErrorRateLimitExceeded,
-};
+export { asyncRoute, errorCodes, AppError, SystemError, AppErrorMissing, AppErrorInvalid };

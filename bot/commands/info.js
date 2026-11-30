@@ -2,12 +2,12 @@ import colors from '../config/colors.js';
 import { EmbedBuilder } from 'discord.js';
 import texts from '../config/texts.js';
 
-export const commandObject = {
+const commandObject = {
 	name: 'info',
 	description: 'Information about bot settings',
 };
 
-export function run(interaction) {
+function run(interaction) {
 	const embed = new EmbedBuilder()
 		.setAuthor({ name: interaction.guild.name, iconURL: interaction.guild.iconURL() })
 		.setDescription(texts[interaction.guildSettings.language].botInfo)

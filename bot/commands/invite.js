@@ -2,12 +2,12 @@ import colors from '../config/colors.js';
 import { EmbedBuilder } from 'discord.js';
 import texts from '../config/texts.js';
 
-export const commandObject = {
+const commandObject = {
 	name: 'invite',
 	description: 'Bot invite link',
 };
 
-export function run(interaction) {
+function run(interaction) {
 	const embed = new EmbedBuilder()
 		.setAuthor({ name: discordClient.user.tag, iconURL: discordClient.user.displayAvatarURL() })
 		.setTitle(texts[interaction.guildSettings.language].botInvite)

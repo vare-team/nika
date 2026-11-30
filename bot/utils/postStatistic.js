@@ -1,20 +1,21 @@
 import log from './log.js';
-import { request } from 'undici';
 
 const sdcInstance = async (userId, servers, shards) => {
-	await request(`https://api.server-discord.com/v2/bots/${userId}/stats`, {
+	const resp = await fetch(`https://api.server-discord.com/v2/bots/${userId}/stats`, {
 		method: 'POST',
 		headers: { authorization: `SDC ${process.env.SDC}`, 'Content-Type': 'application/json' },
 		body: JSON.stringify({ servers, shards }),
 	});
+	await resp.arrayBuffer();
 };
 
 const topInstance = async (userId, shards) => {
-	await request(`https://top.gg/api/bots/${userId}/stats`, {
+	const resp = await fetch(`https://top.gg/api/bots/${userId}/stats`, {
 		method: 'POST',
 		headers: { authorization: process.env.DBL, 'Content-Type': 'application/json' },
 		body: JSON.stringify({ shards }),
 	});
+	await resp.arrayBuffer();
 };
 
 export default async function () {

@@ -3,7 +3,7 @@ import texts from '../config/texts.js';
 import colors from '../config/colors.js';
 import getUserWarns from '../services/get-user-warns.js';
 
-export const commandObject = {
+const commandObject = {
 	name: 'warns',
 	description: 'The count of warnings',
 	options: [
@@ -15,7 +15,7 @@ export const commandObject = {
 	],
 };
 
-export async function run(interaction) {
+async function run(interaction) {
 	const user = interaction.options.getUser('user') ?? interaction.user;
 	const warns = await getUserWarns(user.id);
 

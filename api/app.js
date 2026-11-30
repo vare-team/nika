@@ -5,7 +5,7 @@ import { AppError, errorCodes, SystemError } from './utils/errors.js';
 import guild from './routes/guilds.js';
 import blacklist from './routes/warns.js';
 
-const port = Number(process.env.PORT) ?? 3000;
+const port = Number(process.env.PORT ?? 3000);
 const app = express();
 
 logger.token('body', req => {
@@ -16,7 +16,7 @@ logger.token('body', req => {
 			return null;
 		}
 	} catch (e) {
-		return `Body parse error ${e?.message}` ?? e;
+		return `Body parse error ${e?.message ?? e}`;
 	}
 });
 

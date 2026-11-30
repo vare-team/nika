@@ -8,28 +8,36 @@
 	"scripts": {
 		"start": "node .",
 		"debug": "nodemon .",
-		"lint": "eslint .",
-		"lint:fix": "eslint . --fix"
+		"lint": "npm run lint:js && npm run lint:unused-exports",
+		"lint:js": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"lint:unused-exports": "find-unused-exports"
 	},
 	"engines": {
-		"node": ">=16"
+		"node": ">=24"
 	},
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/vare-team/nika.git"
 	},
 	"dependencies": {
-		"cors": "^2.8.5",
-		"express": "^4.18.2",
-		"sequelize": "^6.31.1",
-		"mariadb": "^3.1.2",
-		"morgan": "^1.10.0"
+		"cors": "^2.8.6",
+		"express": "^5.3.0",
+		"mariadb": "^3.5.5",
+		"morgan": "^1.12.1",
+		"sequelize": "^6.37.8"
 	},
 	"devDependencies": {
-		"eslint": "^8.41.0",
-		"eslint-config-prettier": "^8.8.0",
-		"eslint-plugin-prettier": "^4.2.1",
-		"nodemon": "^2.0.22",
-		"prettier": "^2.8.8"
+		"@eslint/js": "^10.0.1",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.1.9",
+		"eslint-plugin-prettier": "^5.5.7",
+		"find-unused-exports": "^10.0.0",
+		"globals": "^17.14.0",
+		"nodemon": "^3.1.14",
+		"prettier": "^3.10.1"
+	},
+	"allowScripts": {
+		"fsevents@2.3.2": true
 	}
 }

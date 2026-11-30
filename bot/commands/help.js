@@ -2,12 +2,12 @@ import { EmbedBuilder } from 'discord.js';
 import texts from '../config/texts.js';
 import colors from '../config/colors.js';
 
-export const commandObject = {
+const commandObject = {
 	name: 'help',
 	description: 'Information about protect modes',
 };
 
-export function run(interaction) {
+function run(interaction) {
 	const embed = new EmbedBuilder()
 		.setColor(colors.blue)
 		.setTitle(texts[interaction.guildSettings.language].deffMode)

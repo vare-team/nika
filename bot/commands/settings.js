@@ -5,7 +5,7 @@ import Guilds from '../models/Guilds.js';
 import getGuildConfig from '../services/get-guild-config.js';
 import setGuildConfig from '../utils/set-guild-config.js';
 
-export const commandObject = {
+const commandObject = {
 	name: 'settings',
 	description: 'Bot`s settings',
 	options: [
@@ -62,7 +62,7 @@ export const commandObject = {
 	],
 };
 
-export async function run(interaction) {
+async function run(interaction) {
 	if (!interaction.member.permissions.has(PermissionFlagsBits.Administrator)) {
 		return;
 	}

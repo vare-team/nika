@@ -3,7 +3,7 @@ import colors from '../config/colors.js';
 
 const sum = values => values.reduce((p, v) => p + v, 0);
 
-export const commandObject = {
+const commandObject = {
 	name: 'shards',
 	description: 'All bot shards',
 	options: [
@@ -15,7 +15,7 @@ export const commandObject = {
 	],
 };
 
-export async function run(interaction) {
+async function run(interaction) {
 	const embed = new EmbedBuilder()
 		.setAuthor({ name: discordClient.user.username, iconURL: discordClient.user.avatarURL() })
 		.setFooter({ text: `Шард сервера: ${discordClient.shard.ids[0]}` })

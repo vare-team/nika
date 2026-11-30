@@ -22,5 +22,3 @@ export const sequelize = new Sequelize(DB_NAME, DB_USER, DB_PWD, {
 	},
 	logging: false,
 });
-
-export default { sequelize, models };

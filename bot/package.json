@@ -8,31 +8,41 @@
 	"scripts": {
 		"start": "node .",
 		"debug": "nodemon .",
-		"lint": "eslint .",
-		"lint:fix": "eslint . --fix"
+		"lint": "npm run lint:js && npm run lint:unused-exports",
+		"lint:js": "eslint .",
+		"lint:fix": "eslint . --fix",
+		"lint:unused-exports": "find-unused-exports"
 	},
 	"engines": {
-		"node": ">=16"
+		"node": ">=24"
 	},
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/vare-team/nika.git"
 	},
 	"dependencies": {
-		"discord.js": "^14.11.0",
-		"undici": "^5.22.1"
+		"discord.js": "^14.28.1"
 	},
 	"devDependencies": {
-		"eslint": "^8.41.0",
-		"eslint-config-prettier": "^8.8.0",
-		"eslint-plugin-prettier": "^4.2.1",
-		"nodemon": "^2.0.22",
-		"prettier": "^2.8.8"
+		"@eslint/js": "^10.0.1",
+		"eslint": "^10.16.0",
+		"eslint-config-prettier": "^10.1.9",
+		"eslint-plugin-prettier": "^5.5.7",
+		"find-unused-exports": "^10.0.0",
+		"globals": "^17.14.0",
+		"nodemon": "^3.1.14",
+		"prettier": "^3.10.1"
 	},
 	"optionalDependencies": {
-		"bufferutil": "^4.0.7",
+		"bufferutil": "^4.2.0",
 		"erlpack": "github:discord/erlpack",
-		"utf-8-validate": "^6.0.3",
-		"zlib-sync": "^0.1.8"
+		"utf-8-validate": "^6.1.0",
+		"zlib-sync": "^0.1.10"
+	},
+	"allowScripts": {
+		"bufferutil@4.2.0": true,
+		"fsevents@2.3.2": true,
+		"utf-8-validate@6.1.0": true,
+		"zlib-sync@0.1.10": true
 	}
 }
